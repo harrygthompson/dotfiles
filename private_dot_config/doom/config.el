@@ -96,6 +96,9 @@
         org-roam-ui-update-on-save t
         org-roam-ui-open-on-start t))
 
+(after! org
+  (setq org-hide-emphasis-markers t))
+
 ;;; Bib stuff
 
 (setq org-cite-csl-styles-dir "~/Documents/Bibliography/CSLFiles")
