@@ -115,6 +115,7 @@
   (add-to-list 'org-modules 'org-habit t)
 
   (setq org-agenda-span 'day
+        org-agenda-start-day nil
         org-deadline-warning-days 0
         org-agenda-sorting-strategy
         '((agenda time-up priority-down category-keep)
