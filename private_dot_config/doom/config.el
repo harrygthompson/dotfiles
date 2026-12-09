@@ -114,15 +114,10 @@
 (after! org
   (add-to-list 'org-modules 'org-habit t)
 
-  (setq org-deadline-warning-days 0
-
+  (setq org-agenda-span 'day
+        org-deadline-warning-days 0
         org-agenda-sorting-strategy
         '((agenda time-up priority-down category-keep)
           (todo priority-down category-keep)
           (tags priority-down category-keep)
-          (search category-keep))
-
-        ;; Open with `SPC o A' then `d'
-        org-agenda-custom-commands
-        '(("d" "Daily Agenda"
-           ((agenda "" ((org-agenda-span 'day))))))))
+          (search category-keep))))
