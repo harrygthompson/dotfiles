@@ -51,6 +51,12 @@
 (setq org-cite-global-bibliography '("~/Documents/Bibliography/Zotero.bib"))
 (setq org-agenda-files '("~/org/todo.org"))
 (setq org-pretty-entities t)
+(setq org-hide-emphasis-markers t)
+
+;; Reveal emphasis markers when the cursor is on them (needs
+;; `(package! org-appear)' in packages.el, then `doom sync')
+(use-package! org-appear
+  :hook (org-mode . org-appear-mode))
 
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
@@ -95,9 +101,6 @@
         org-roam-ui-follow t
         org-roam-ui-update-on-save t
         org-roam-ui-open-on-start t))
-
-(after! org
-  (setq org-hide-emphasis-markers t))
 
 ;;; Bib stuff
 
