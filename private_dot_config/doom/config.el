@@ -53,11 +53,6 @@
 (setq org-pretty-entities t)
 (setq org-hide-emphasis-markers t)
 
-;; Reveal emphasis markers when the cursor is on them (needs
-;; `(package! org-appear)' in packages.el, then `doom sync')
-(use-package! org-appear
-  :hook (org-mode . org-appear-mode))
-
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `with-eval-after-load' block, otherwise Doom's defaults may override your
@@ -114,20 +109,20 @@
 
 (setq citar-open-entry-function 'citar-open-entry-in-zotero)
 
-;;; Habits
+;;; Habits and agenda
 
-
-(after! org-agenda
+(after! org
   (add-to-list 'org-modules 'org-habit t)
 
-  (setq org-agenda-sorting-strategy
+  (setq org-deadline-warning-days 0
+
+        org-agenda-sorting-strategy
         '((agenda time-up priority-down category-keep)
           (todo priority-down category-keep)
           (tags priority-down category-keep)
-          (search category-keep)))
+          (search category-keep))
 
-  (setq org-deadline-warning-days 0)
-
-  (add-to-list 'org-agenda-custom-commands
-               '("d" "Daily Agenda"
-                 ((agenda "" ((org-agenda-span 'day)))))))
+        ;; Open with `SPC o A' then `d'
+        org-agenda-custom-commands
+        '(("d" "Daily Agenda"
+           ((agenda "" ((org-agenda-span 'day))))))))
