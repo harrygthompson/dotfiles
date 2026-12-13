@@ -129,7 +129,7 @@
           (setq-default vterm-shell "/usr/bin/fish")
 (setq-default explicit-shell-file-name "/usr/bin/fish")
 
-(set-popup-rule! "^\\*doom:eshell"
+(set-popup-rule! "^\\*eshell"
   :side 'bottom
   :size 0.35
   :select t
