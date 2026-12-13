@@ -125,5 +125,13 @@
           (search category-keep))))
 
           (setq shell-file-name (executable-find "bash"))
-(setq-default vterm-shell "/usr/bin/fish")
+
+          (setq-default vterm-shell "/usr/bin/fish")
 (setq-default explicit-shell-file-name "/usr/bin/fish")
+
+(set-popup-rule! "^\\*doom:eshell"
+  :side 'bottom
+  :size 0.35
+  :select t
+  :quit nil
+  :ttl nil)
