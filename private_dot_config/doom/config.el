@@ -122,3 +122,7 @@
           (todo priority-down category-keep)
           (tags priority-down category-keep)
           (search category-keep))))
+
+          (setq shell-file-name (executable-find "bash"))
+(setq-default vterm-shell "/usr/bin/fish")
+(setq-default explicit-shell-file-name "/usr/bin/fish")
