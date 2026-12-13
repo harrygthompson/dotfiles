@@ -135,3 +135,6 @@
   :select t
   :quit nil
   :ttl nil)
+
+  (map! :leader
+      :desc "Eshell popup" "e" #'+eshell/toggle)
