@@ -1,4 +1,4 @@
-; $DOOMDIR/config.el -*- lexical-binding: t; -*-
+                                        ; $DOOMDIR/config.el -*- lexical-binding: t; -*-
 
 ;; Place your private configuration here! Remember, you do not need to run 'doom
 ;; sync' after modifying this file!
@@ -123,9 +123,40 @@
           (tags priority-down category-keep)
           (search category-keep))))
 
-          (setq shell-file-name (executable-find "bash"))
+(setq shell-file-name (executable-find "bash"))
 
-          (setq-default vterm-shell "/usr/bin/fish")
+(defvar my/org-backup-script (expand-file-name "~/bin/org-backup.sh")
+  "Path to the git auto-backup script.")
+
+(defvar my/org-backup-delay 30
+  "Idle seconds to wait after the last roam DB update before backing up.")
+
+(defvar my/org-backup-timer nil)
+
+(defun my/org-backup-run ()
+  "Run the backup script asynchronously, unless one is already running."
+  (unless (get-process "org-backup")
+    (make-process
+     :name "org-backup"
+     :buffer (get-buffer-create " *org-backup*")
+     :command (list my/org-backup-script)
+     :noquery t
+     :sentinel (lambda (proc _event)
+                 (when (and (eq (process-status proc) 'exit)
+                            (/= (process-exit-status proc) 0))
+                   (message "org-backup failed, see buffer \" *org-backup*\""))))))
+
+(defun my/org-backup-schedule (&rest _)
+  "Debounce: restart the idle timer on every roam DB update."
+  (when (timerp my/org-backup-timer)
+    (cancel-timer my/org-backup-timer))
+  (setq my/org-backup-timer
+        (run-with-idle-timer my/org-backup-delay nil #'my/org-backup-run)))
+
+(after! org-roam
+  (advice-add 'org-roam-db-update-file :after #'my/org-backup-schedule))
+
+(setq-default vterm-shell "/usr/bin/fish")
 (setq-default explicit-shell-file-name "/usr/bin/fish")
 
 (set-popup-rule! "^\\*eshell"
@@ -135,5 +166,5 @@
   :quit nil
   :ttl nil)
 
-  (map! :leader
+(map! :leader
       :desc "Eshell popup" "e" #'+eshell/toggle)
