@@ -143,6 +143,7 @@
      :noquery t
      :sentinel (lambda (proc _event)
                  (when (and (eq (process-status proc) 'exit)
+
                             (/= (process-exit-status proc) 0))
                    (message "org-backup failed (%d): %s"
                             (process-exit-status proc)
