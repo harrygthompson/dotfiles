@@ -144,8 +144,11 @@
      :sentinel (lambda (proc _event)
                  (when (and (eq (process-status proc) 'exit)
                             (/= (process-exit-status proc) 0))
-                   (message "org-backup failed, see buffer \" *org-backup*\""))))))
-
+                   (message "org-backup failed (%d): %s"
+                            (process-exit-status proc)
+                            (string-trim
+                             (with-current-buffer (process-buffer proc)
+                               (buffer-string)))))))))
 (defun my/org-backup-schedule (&rest _)
   "Debounce: restart the idle timer on every roam DB update."
   (when (timerp my/org-backup-timer)
