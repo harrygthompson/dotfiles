@@ -125,7 +125,7 @@
 
 (setq shell-file-name (executable-find "bash"))
 
-(defvar my/org-backup-script (expand-file-name "~/bin/org-backup.sh")
+(defvar my/org-backup-script (expand-file-name "~/shell-scripts/org-roam-backup.sh")
   "Path to the git auto-backup script.")
 
 (defvar my/org-backup-delay 30
