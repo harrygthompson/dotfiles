@@ -31,11 +31,10 @@
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
 ;;(setq doom-theme 'doom-one)
-(setq doom-theme 'doom-tokyo-night)
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;
-;;   (setq doom-theme '(doom-one   . doom-one-light))   ; (DARK . LIGHT)
+(setq doom-theme '(doom-tokyo-night . doom-feather-light))   ; (DARK . LIGHT)
 
 ;; If you want more pro-active theme switching based on OS light/dark mode, look
 ;; up the `auto-dark' package.
@@ -121,7 +120,8 @@
         '((agenda time-up priority-down category-keep)
           (todo priority-down category-keep)
           (tags priority-down category-keep)
-          (search category-keep))))
+          (search category-keep))
+        org-clock-mode-line-total 'today))
 
 (setq shell-file-name (executable-find "bash"))
 
@@ -171,4 +171,8 @@
   :ttl nil)
 
 (map! :leader
-      :desc "Eshell popup" "e" #'+eshell/toggle)
+      :desc "Open eshell" "e" (lambda () (interactive) (eshell t)))
+;;; PDF tools
+
+(after! pdf-view
+  (add-hook 'pdf-view-mode-hook #'pdf-view-themed-minor-mode))
