@@ -171,8 +171,7 @@
   :ttl nil)
 
 (map! :leader
-      :desc "Open eshell" "e" (lambda () (interactive) (eshell t)))
-;;; PDF tools
+      :desc "Elfeed" "o l" #'elfeed)
 
 (after! pdf-view
   (add-hook 'pdf-view-mode-hook #'pdf-view-themed-minor-mode))
